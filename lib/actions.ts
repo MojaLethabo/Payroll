@@ -12,9 +12,9 @@ const n = (f: FormData, k: string) => Number(f.get(k) || 0);
 const s = (f: FormData, k: string) => String(f.get(k) || '').trim();
 type Out = string | void | { x: string; ch?: Change[] };
 async function run(roles: Role[], fn: (d: DB, u: User) => Out) {
-  const u = me(roles), d = load(), r = fn(d, u);
+  const u = await me(roles), d = await load(), r = fn(d, u);
   if (r) { const o = typeof r === 'string' ? { x: r } : r; d.audit.unshift({ t: new Date().toLocaleString('en-ZA'), ts: new Date().toISOString(), who: u.name, ...o }); }
-  save(d);
+  await save(d);
   revalidatePath('/', 'layout');
 }
 const ALL: Role[] = ['co', 'adm', 'dir'];

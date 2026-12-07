@@ -3,9 +3,9 @@ import Submit from '../../../components/Submit';
 import { load } from '../../../lib/db';
 import { me } from '../../../lib/auth';
 import { addWorker } from '../../../lib/actions';
-export default function NewWorker() {
-  me(['adm']);
-  const d = load(), sites = Array.from(new Set(d.workers.map((w) => w.site))), off = d.run.status !== 'draft';
+export default async function NewWorker() {
+  await me(['adm']);
+  const d = await load(), sites = Array.from(new Set(d.workers.map((w) => w.site))), off = d.run.status !== 'draft';
   return (<>
     <Link className="crumb" href="/workers">← All workers</Link>
     <h1>Add worker</h1>

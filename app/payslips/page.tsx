@@ -4,9 +4,9 @@ import { me } from '../../lib/auth';
 import { calc, zar } from '../../lib/calc';
 import { monthLabel, longDate } from '../../lib/time';
 const L: [string, 'n' | 'ot' | 'nt' | 'su' | 'ph', number][] = [['Normal hours', 'n', 1], ['Overtime hours', 'ot', 1.5], ['Night hours', 'nt', 1.1], ['Sunday hours', 'su', 2], ['Public holiday hours', 'ph', 2]];
-export default function Payslips({ searchParams }: { searchParams: { pf?: string } }) {
-  me(['adm']);
-  const d = load(), pf = searchParams.pf || '';
+export default async function Payslips({ searchParams }: { searchParams: { pf?: string } }) {
+  await me(['adm']);
+  const d = await load(), pf = searchParams.pf || '';
   if (d.run.status !== 'locked') return (<><h1>Payslips</h1><p className="lead">Payslips can be printed once the pay run is locked.</p></>);
   const ws = d.workers.filter((w) => w.on !== false && (!pf || w.pf === pf));
   return (<>

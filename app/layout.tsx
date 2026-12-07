@@ -13,8 +13,8 @@ const NAV = {
   adm: [['/payrun', 'Pay run'], ['/dashboard', 'Dashboard'], ['/hours', 'Hours'], ['/roster', 'Roster'], ['/leave', 'Leave'], ['/workers', 'Workers'], ['/budget', 'Budget'], ['/payslips', 'Payslips'], ['/audit', 'Audit log'], ['/settings', 'Settings']],
   dir: [['/dashboard', 'Dashboard'], ['/payrun', 'Pay run'], ['/workers', 'Workers'], ['/budget', 'Budget'], ['/users', 'Users'], ['/audit', 'Audit log']],
 } as const;
-export default function Layout({ children }: { children: React.ReactNode }) {
-  const u = cur(), d = u ? load() : null, rem = u && d ? reminders(d, u).slice(0, 3) : [], nu = u && d ? unread(d, u) : 0;
+export default async function Layout({ children }: { children: React.ReactNode }) {
+  const u = await cur(), d = u ? await load() : null, rem = u && d ? reminders(d, u).slice(0, 3) : [], nu = u && d ? unread(d, u) : 0;
   return (
     <html lang="en"><body>
       {u ? <>

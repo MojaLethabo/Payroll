@@ -20,3 +20,9 @@ Before real use: replace the user picker with real authentication, move `data.js
 - The months before the current one on the dashboard are demo data until real pay runs are locked.
 - The pay period is still fixed (see `settings.period`). Starting a new period is not built yet.
 - Existing `data.json` files are upgraded automatically on first load.
+
+## Storage (Vercel / Supabase)
+Vercel's file system is read-only, so `data.json` cannot be used there. The app stores all data as one JSON row in Supabase.
+1. Run `supabase.sql` in the Supabase SQL editor.
+2. Set these environment variables in Vercel (and `.env.local` for local use), then redeploy: `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` (server only, never expose it in the browser).
+Without them the app falls back to a file (`/tmp` on Vercel), which works but loses data on restart.

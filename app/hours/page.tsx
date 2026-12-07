@@ -3,8 +3,8 @@ import { load } from '../../lib/db';
 import { me } from '../../lib/auth';
 import { saveAllHours, reviewHours } from '../../lib/actions';
 const K = [['n', 'Normal'], ['ot', 'Overtime'], ['nt', 'Night'], ['su', 'Sunday'], ['ph', 'Holiday']] as const;
-export default function Hours() {
-  const u = me(['co', 'adm']), d = load(), co = u.role === 'co';
+export default async function Hours() {
+  const u = await me(['co', 'adm']), d = await load(), co = u.role === 'co';
   d.workers = d.workers.filter((w) => w.on !== false);
   const pfs = co ? [u.pf!] : Object.keys(d.hs);
   const edit = co && d.hs[u.pf!] === 'open' && d.run.status === 'draft';

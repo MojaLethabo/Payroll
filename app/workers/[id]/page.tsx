@@ -5,8 +5,8 @@ import { load } from '../../../lib/db';
 import { me } from '../../../lib/auth';
 import { calc, issues, zar } from '../../../lib/calc';
 import { saveWorker, moveWorker, setActive } from '../../../lib/actions';
-export default function Profile({ params }: { params: { id: string } }) {
-  const u = me(['adm', 'dir']), d = load(), w = d.workers.find((x) => x.id === Number(params.id));
+export default async function Profile({ params }: { params: { id: string } }) {
+  const u = await me(['adm', 'dir']), d = await load(), w = d.workers.find((x) => x.id === Number(params.id));
   if (!w) notFound();
   const c = calc(w), f = issues(w), off = d.run.status !== 'draft', p = w.name.split(' ');
   const sites = Array.from(new Set(d.workers.map((x) => x.site)));

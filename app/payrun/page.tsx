@@ -4,8 +4,8 @@ import { load } from '../../lib/db';
 import { me } from '../../lib/auth';
 import { calc, issues, lines, zar } from '../../lib/calc';
 import { approveRun, lockRun, uploadFile, approvePayment, resetRun } from '../../lib/actions';
-export default function PayRun() {
-  const u = me(['adm', 'dir']), d = load(), r = d.run;
+export default async function PayRun() {
+  const u = await me(['adm', 'dir']), d = await load(), r = d.run;
   d.workers = d.workers.filter((w) => w.on !== false);
   const rows = d.workers.map((w) => ({ w, c: calc(w), f: issues(w) }));
   const sum = (k: 'g' | 'ded' | 'net') => rows.reduce((a, x) => a + x.c[k], 0);

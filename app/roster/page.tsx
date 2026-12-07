@@ -6,8 +6,8 @@ import { active, mondayOf } from '../../lib/mgmt';
 import { addDays, dayLabel, dow, longDate, today } from '../../lib/time';
 import { saveRoster, copyWeek } from '../../lib/actions';
 const NAME = { D: 'Day', N: 'Night', O: 'Off', L: 'Leave' } as const;
-export default function Roster({ searchParams }: { searchParams: { w?: string; site?: string } }) {
-  const u = me(['co', 'adm']), d = load(), co = u.role === 'co', S = d.settings, td = today();
+export default async function Roster({ searchParams }: { searchParams: { w?: string; site?: string } }) {
+  const u = await me(['co', 'adm']), d = await load(), co = u.role === 'co', S = d.settings, td = today();
   const wk = mondayOf(searchParams.w || '', td), days = Array.from({ length: 7 }, (_, i) => addDays(wk, i));
   const all = active(d).filter((w) => !co || w.pf === u.pf), sites = Array.from(new Set(all.map((w) => w.site))).sort();
   const site = sites.includes(searchParams.site || '') ? searchParams.site! : '';

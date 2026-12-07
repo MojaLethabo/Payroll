@@ -6,8 +6,8 @@ import { monthLabel } from '../../lib/time';
 import { siteStats } from '../../lib/mgmt';
 import { saveSiteBudget } from '../../lib/actions';
 const pc = (n: number) => `${Math.round(n * 10) / 10}%`;
-export default function Budget() {
-  const u = me(['adm', 'dir']), d = load(), rows = siteStats(d), locked = d.run.status === 'locked';
+export default async function Budget() {
+  const u = await me(['adm', 'dir']), d = await load(), rows = siteStats(d), locked = d.run.status === 'locked';
   const T = rows.reduce((a, r) => ({ cost: a.cost + r.cost, budget: a.budget + r.budget, billing: a.billing + r.billing }), { cost: 0, budget: 0, billing: 0 });
   const tone = (r: { cost: number; budget: number }) => (r.budget <= 0 ? '' : r.cost > r.budget ? 'bad' : r.cost > r.budget * 0.9 ? 'warn' : '');
   return (<>

@@ -3,8 +3,8 @@ import { load } from '../../lib/db';
 import { me } from '../../lib/auth';
 import { monthLabel, longDate } from '../../lib/time';
 import { saveSettings, addHoliday, delHoliday } from '../../lib/actions';
-export default function Settings() {
-  me(['adm']); const d = load(), S = d.settings;
+export default async function Settings() {
+  await me(['adm']); const d = await load(), S = d.settings;
   const N = (label: string, name: string, v: number, extra: any = {}) => <label>{label}<input type="number" name={name} defaultValue={v} step="any" {...extra} /></label>;
   return (<>
     <h1>Settings</h1>

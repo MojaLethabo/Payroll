@@ -4,8 +4,8 @@ import { load } from '../../lib/db';
 import { me } from '../../lib/auth';
 import { mine, reminders } from '../../lib/mgmt';
 import { readAll } from '../../lib/actions';
-export default function Notifications() {
-  const u = me(), d = load(), list = mine(d, u).slice(0, 60), rem = reminders(d, u), nu = list.filter((n) => !n.read.includes(u.id)).length;
+export default async function Notifications() {
+  const u = await me(), d = await load(), list = mine(d, u).slice(0, 60), rem = reminders(d, u), nu = list.filter((n) => !n.read.includes(u.id)).length;
   const when = (t: string) => new Date(t).toLocaleString('en-ZA', { timeZone: 'Africa/Johannesburg', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
   return (<>
     <div className="titlebar"><h1>Notifications</h1>{nu > 0 && <form action={readAll}><Submit className="btn alt">Mark all as read</Submit></form>}</div>

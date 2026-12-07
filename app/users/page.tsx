@@ -2,8 +2,8 @@ import Submit from '../../components/Submit';
 import { load } from '../../lib/db';
 import { me, ROLE } from '../../lib/auth';
 import { addUser, toggleUser } from '../../lib/actions';
-export default function Users() {
-  const u = me(['dir']), d = load(), dirs = d.users.filter((x) => x.role === 'dir' && x.on).length;
+export default async function Users() {
+  const u = await me(['dir']), d = await load(), dirs = d.users.filter((x) => x.role === 'dir' && x.on).length;
   return (<>
     <h1>Users</h1>
     <div className="card"><table><thead><tr><th>Name</th><th>Role</th><th>Portfolio</th><th>Status</th><th></th></tr></thead><tbody>

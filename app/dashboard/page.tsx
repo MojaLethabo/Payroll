@@ -5,9 +5,9 @@ import { monthLabel } from '../../lib/time';
 import { active, attention, siteStats } from '../../lib/mgmt';
 const k = (n: number) => 'R ' + Math.round(n).toLocaleString('en-ZA');
 const RUN = { draft: 'In progress', approved: 'Approved, ready to lock', locked: 'Locked' } as const;
-export default function Dashboard() {
-  me(['adm', 'dir']);
-  const d = load(), a = active(d), sites = siteStats(d), att = attention(d), pfs = Object.keys(d.hs);
+export default async function Dashboard() {
+  await me(['adm', 'dir']);
+  const d = await load(), a = active(d), sites = siteStats(d), att = attention(d), pfs = Object.keys(d.hs);
   const gross = sites.reduce((x, s) => x + s.gross, 0), net = sites.reduce((x, s) => x + s.net, 0);
   const done = pfs.filter((p) => d.hs[p] === 'approved').length;
   return (<>

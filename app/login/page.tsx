@@ -1,7 +1,7 @@
 import { load } from '../../lib/db';
 import { ROLE } from '../../lib/auth';
 import { login } from '../../lib/actions';
-export default function Login() {
+export default async function Login() {
   return (
     <div className="login">
       {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -9,7 +9,7 @@ export default function Login() {
       <h1>Welcome</h1>
       <p className="lead">Choose who you are signing in as.</p>
       <form action={login}>
-        {load().users.filter((u) => u.on).map((u) => (
+        {(await load()).users.filter((u) => u.on).map((u) => (
           <button key={u.id} name="uid" value={u.id} className="who"><b>{u.name}</b><span>{ROLE[u.role]}{u.pf ? ' · ' + u.pf : ''}</span></button>
         ))}
       </form>

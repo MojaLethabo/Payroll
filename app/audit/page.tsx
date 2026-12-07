@@ -2,9 +2,9 @@ import Link from 'next/link';
 import { load } from '../../lib/db';
 import { me } from '../../lib/auth';
 import { filterAudit, AQ } from '../../lib/auditq';
-export default function Audit({ searchParams }: { searchParams: AQ }) {
-  me(['adm', 'dir']);
-  const all = load().audit, list = filterAudit(all, searchParams), who = Array.from(new Set(all.map((e) => e.who))).sort(), shown = list.slice(0, 300);
+export default async function Audit({ searchParams }: { searchParams: AQ }) {
+  await me(['adm', 'dir']);
+  const all = (await load()).audit, list = filterAudit(all, searchParams), who = Array.from(new Set(all.map((e) => e.who))).sort(), shown = list.slice(0, 300);
   const qs = new URLSearchParams(Object.entries(searchParams).filter(([, v]) => v) as [string, string][]).toString();
   return (<>
     <div className="titlebar"><h1>Audit log</h1><a className="btn alt" href={`/audit/export${qs ? '?' + qs : ''}`} style={{ textDecoration: 'none' }}>Download as CSV</a></div>

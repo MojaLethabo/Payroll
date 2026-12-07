@@ -5,8 +5,8 @@ import { active } from '../../lib/mgmt';
 import { addDays, dayLabel, today } from '../../lib/time';
 import { reqLeave, decideLeave, cancelLeave, adjustLeave } from '../../lib/actions';
 const TYPE = { annual: 'Annual', sick: 'Sick', family: 'Family responsibility', unpaid: 'Unpaid' } as const;
-export default function LeavePage() {
-  const u = me(['co', 'adm']), d = load(), co = u.role === 'co', td = today();
+export default async function LeavePage() {
+  const u = await me(['co', 'adm']), d = await load(), co = u.role === 'co', td = today();
   const ws = active(d).filter((w) => !co || w.pf === u.pf), ids = new Set(ws.map((w) => w.id)), byId = Object.fromEntries(d.workers.map((w) => [w.id, w]));
   const all = d.leave.filter((l) => ids.has(l.wid)).sort((a, b) => b.from.localeCompare(a.from));
   const pend = all.filter((l) => l.st === 'pending'), hist = all.filter((l) => l.st !== 'pending').slice(0, 25);

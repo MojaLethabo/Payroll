@@ -118,12 +118,33 @@ function fill(d: DB): boolean {
   });
   return changed;
 }
-const F = path.join(process.cwd(), 'data.json');
-export function load(): DB {
-  let d: DB;
-  try { d = JSON.parse(fs.readFileSync(F, 'utf8')); }
-  catch { d = seed(); fill(d); fs.writeFileSync(F, JSON.stringify(d)); return d; }
-  if (fill(d)) fs.writeFileSync(F, JSON.stringify(d, null, 1));
+// Storage: Supabase (table app_state) when SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are set, otherwise a local file
+// (in /tmp on serverless hosts, where the project folder is read-only and data is NOT kept between restarts).
+const SB = process.env.SUPABASE_URL?.replace(/\/$/, ''), KEY = process.env.SUPABASE_SERVICE_ROLE_KEY;
+const F = process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME ? '/tmp/data.json' : path.join(process.cwd(), 'data.json');
+const H = { apikey: KEY || '', Authorization: `Bearer ${KEY}`, 'Content-Type': 'application/json' };
+let mem: DB | null = null;
+async function read(): Promise<DB | null> {
+  if (SB && KEY) {
+    const r = await fetch(`${SB}/rest/v1/app_state?id=eq.1&select=data`, { headers: H, cache: 'no-store' });
+    if (!r.ok) throw new Error('Supabase read failed: ' + r.status + ' ' + (await r.text()));
+    const rows = await r.json();
+    return rows[0]?.data ?? null;
+  }
+  try { return JSON.parse(fs.readFileSync(F, 'utf8')); } catch { return mem; }
+}
+export async function save(d: DB) {
+  if (SB && KEY) {
+    const r = await fetch(`${SB}/rest/v1/app_state?on_conflict=id`, { method: 'POST', headers: { ...H, Prefer: 'resolution=merge-duplicates,return=minimal' }, body: JSON.stringify({ id: 1, data: d }), cache: 'no-store' });
+    if (!r.ok) throw new Error('Supabase save failed: ' + r.status + ' ' + (await r.text()));
+    return;
+  }
+  mem = d;
+  try { fs.writeFileSync(F, JSON.stringify(d, null, 1)); } catch {}
+}
+export async function load(): Promise<DB> {
+  let d = await read();
+  if (!d) { d = seed(); fill(d); await save(d); return d; }
+  if (fill(d)) await save(d);
   return d;
 }
-export function save(d: DB) { fs.writeFileSync(F, JSON.stringify(d, null, 1)); }

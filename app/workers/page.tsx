@@ -3,9 +3,9 @@ import { load } from '../../lib/db';
 import { me } from '../../lib/auth';
 import { calc, issues, zar } from '../../lib/calc';
 type SP = { q?: string; pf?: string; site?: string; st?: string };
-export default function Workers({ searchParams }: { searchParams: SP }) {
-  const u = me(['adm', 'dir']);
-  const d = load(), q = (searchParams.q || '').trim().toLowerCase(), pf = searchParams.pf || '', site = searchParams.site || '', st = searchParams.st || '';
+export default async function Workers({ searchParams }: { searchParams: SP }) {
+  const u = await me(['adm', 'dir']);
+  const d = await load(), q = (searchParams.q || '').trim().toLowerCase(), pf = searchParams.pf || '', site = searchParams.site || '', st = searchParams.st || '';
   const sites = Array.from(new Set(d.workers.map((w) => w.site)));
   const list = d.workers.filter((w) => (!q || (w.name + ' ' + w.site + ' ' + w.pf).toLowerCase().includes(q)) && (!pf || w.pf === pf) && (!site || w.site === site) && (!st || (st === 'issues') === issues(w).length > 0));
   return (<>
